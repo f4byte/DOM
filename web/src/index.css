@@ -4,53 +4,53 @@
 
 @layer base {
   :root {
-    --background: 220 20% 98%;
-    --foreground: 224 25% 12%;
+    --background: 210 25% 98%;
+    --foreground: 207 45% 12%;
     --card: 0 0% 100%;
-    --card-foreground: 224 25% 12%;
-    --border: 220 14% 90%;
-    --input: 220 14% 86%;
-    --muted: 220 16% 96%;
-    --muted-foreground: 220 9% 42%;
-    --primary: 243 75% 56%;
+    --card-foreground: 207 45% 12%;
+    --border: 210 20% 89%;
+    --input: 210 18% 84%;
+    --muted: 210 25% 96%;
+    --muted-foreground: 210 12% 40%;
+    --primary: 205 100% 22%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 220 16% 94%;
-    --secondary-foreground: 224 25% 18%;
-    --accent: 220 16% 93%;
-    --accent-foreground: 224 25% 18%;
+    --secondary: 210 25% 94%;
+    --secondary-foreground: 207 40% 16%;
+    --accent: 210 30% 93%;
+    --accent-foreground: 207 40% 16%;
     --destructive: 0 72% 50%;
     --destructive-foreground: 0 0% 100%;
     --success: 152 62% 33%;
     --success-foreground: 0 0% 100%;
-    --warning: 33 92% 42%;
+    --warning: 38 100% 42%;
     --warning-foreground: 0 0% 100%;
-    --ring: 243 75% 56%;
-    --sidebar: 220 22% 96%;
+    --ring: 205 90% 38%;
+    --sidebar: 210 28% 96%;
     color-scheme: light;
   }
   .dark {
-    --background: 225 18% 8%;
-    --foreground: 220 15% 93%;
-    --card: 225 16% 11%;
-    --card-foreground: 220 15% 93%;
-    --border: 225 12% 19%;
-    --input: 225 12% 24%;
-    --muted: 225 14% 14%;
-    --muted-foreground: 220 9% 64%;
-    --primary: 240 85% 68%;
-    --primary-foreground: 225 30% 8%;
-    --secondary: 225 14% 16%;
-    --secondary-foreground: 220 15% 90%;
-    --accent: 225 14% 18%;
-    --accent-foreground: 220 15% 90%;
+    --background: 207 60% 7%;
+    --foreground: 210 20% 93%;
+    --card: 207 50% 10%;
+    --card-foreground: 210 20% 93%;
+    --border: 207 35% 18%;
+    --input: 207 32% 23%;
+    --muted: 207 40% 13%;
+    --muted-foreground: 207 15% 65%;
+    --primary: 203 95% 58%;
+    --primary-foreground: 207 60% 8%;
+    --secondary: 207 38% 15%;
+    --secondary-foreground: 210 20% 90%;
+    --accent: 207 38% 17%;
+    --accent-foreground: 210 20% 90%;
     --destructive: 0 70% 56%;
     --destructive-foreground: 0 0% 100%;
     --success: 152 55% 45%;
-    --success-foreground: 225 30% 8%;
-    --warning: 38 92% 55%;
-    --warning-foreground: 225 30% 8%;
-    --ring: 240 85% 68%;
-    --sidebar: 225 18% 10%;
+    --success-foreground: 207 60% 8%;
+    --warning: 38 100% 52%;
+    --warning-foreground: 207 60% 8%;
+    --ring: 203 95% 58%;
+    --sidebar: 207 55% 9%;
     color-scheme: dark;
   }
 

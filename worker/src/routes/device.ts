@@ -1,12 +1,14 @@
 // Android automation integration.
 //   • POST /api/device/event   — webhook called by Tasker / MacroDroid (Bearer device token, no cookies)
+//   • POST /api/device/clock   — one-tap clock in / clock out for home-screen widgets (Bearer device token)
 //   • /api/device/tokens       — token management for the signed-in user
-import { Hono } from "hono";
+import { Hono, type Context } from "hono";
 import type { AppEnv } from "../env";
 import { authenticate, internOnly } from "../lib/auth";
 import { randomToken, sha256Hex } from "../lib/crypto";
 import { ApiError, badRequest, notFound, parseBody, parseId, parseWith } from "../lib/http";
-import { normalizeTimestamp, processDeviceEvent } from "../lib/device-events";
+import { applyClock, toAttendanceDTO } from "../lib/attendance";
+import { normalizeTimestamp, processDeviceEvent, recordManualEvent } from "../lib/device-events";
 import { getSettings } from "../lib/settings";
 import { deviceEventSchema, deviceTokenCreateSchema } from "../lib/validation";
 
@@ -24,7 +26,8 @@ async function readEventBody(c: { req: { header: (n: string) => string | undefin
   throw badRequest('Send a JSON body such as {"event":"unlock"} with Content-Type: application/json');
 }
 
-device.post("/event", async (c) => {
+/** Resolve a Bearer device token to its owner. Throws 401 when missing, invalid or revoked. */
+async function authenticateDevice(c: Context<AppEnv>): Promise<{ id: number; user_id: number }> {
   const header = c.req.header("Authorization") ?? "";
   const m = /^Bearer\s+(\S+)$/i.exec(header);
   if (!m) throw new ApiError(401, "Missing bearer token", "unauthenticated");
@@ -36,7 +39,11 @@ device.post("/event", async (c) => {
     .bind(hash)
     .first<{ id: number; user_id: number }>();
   if (!tok) throw new ApiError(401, "Invalid or revoked token", "unauthenticated");
+  return tok;
+}
 
+device.post("/event", async (c) => {
+  const tok = await authenticateDevice(c);
   const raw = await readEventBody(c);
   const body = parseWith(deviceEventSchema, raw);
   const occurredAt = normalizeTimestamp(body.timestamp);
@@ -48,6 +55,23 @@ device.post("/event", async (c) => {
   }
   const result = await processDeviceEvent(c.env.DB, tok.user_id, settings, { type: body.event, occurredAt, device: body.device, raw: { event: body.event, timestamp: body.timestamp ?? null, device: body.device ?? null } });
   return c.json({ ok: true, ...result });
+});
+
+/** One-tap clock in / clock out for phone home-screen widgets. Body: {"action":"clock_in"} or {"action":"clock_out"}. */
+device.post("/clock", async (c) => {
+  const tok = await authenticateDevice(c);
+  const raw = await readEventBody(c);
+  const action = String((raw as { action?: unknown } | null)?.action ?? "").trim().toLowerCase();
+  const kind = action === "clock_in" ? "login" : action === "clock_out" ? "logout" : null;
+  if (!kind) throw badRequest('Send {"action":"clock_in"} or {"action":"clock_out"}');
+
+  await c.env.DB.prepare("UPDATE device_tokens SET last_used_at = ? WHERE id = ?").bind(new Date().toISOString(), tok.id).run();
+  const settings = await getSettings(c.env.DB, tok.user_id);
+  const at = new Date().toISOString();
+  const { row, changed } = await applyClock(c.env.DB, tok.user_id, kind, at, "manual", settings, "Widget shortcut");
+  if (changed) await recordManualEvent(c.env.DB, tok.user_id, kind, at, row.work_date, row.id);
+  const message = kind === "login" ? (changed ? "Clocked in" : "Already clocked in") : changed ? "Clocked out" : "Already clocked out";
+  return c.json({ ok: true, changed, action, message, time: at, attendance: toAttendanceDTO(row, row.work_date, settings) });
 });
 
 // ---- token management (session auth) ----
