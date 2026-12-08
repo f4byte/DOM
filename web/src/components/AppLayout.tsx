@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { NavLink, Outlet, useLocation, Link } from "react-router-dom";
-import { BarChart3, Bell, CheckCheck, Clock, Code2, FileText, History, LayoutDashboard, ListChecks, LogIn, LogOut, Menu, Monitor, Moon, Plus, Settings, Sun, X } from "lucide-react";
+import { BarChart3, Bell, Clock, Code2, FileText, History, LayoutDashboard, ListChecks, LogIn, LogOut, Menu, Monitor, Moon, Plus, Settings, Sun, X } from "lucide-react";
 import { Button } from "@/components/ui";
 import { QuickAddDialog } from "@/components/QuickAdd";
 import { useAttendanceActions, useTodayAttendance } from "@/hooks/use-attendance";
@@ -23,9 +23,12 @@ const NAV = [
 
 export function Logo({ className }: { className?: string }) {
   return (
-    <span className={cn("grid h-8 w-8 place-items-center rounded-lg bg-primary text-primary-foreground", className)}>
-      <CheckCheck className="h-4 w-4" />
-    </span>
+    <svg viewBox="0 0 64 64" role="img" aria-label="DOM" className={cn("h-8 w-8 shrink-0", className)}>
+      <rect width="64" height="64" rx="15" fill="#003860" />
+      <circle cx="32" cy="32" r="17" fill="none" stroke="#fff" strokeOpacity=".22" strokeWidth="6" />
+      <circle cx="32" cy="32" r="17" fill="none" stroke="#F8A000" strokeWidth="6" strokeLinecap="round" strokeDasharray="80.1 26.7" transform="rotate(-90 32 32)" />
+      <path d="M24.5 32.5l5.5 5.5L40 26" fill="none" stroke="#fff" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
   );
 }
 
@@ -97,7 +100,7 @@ export function AppLayout() {
         <Logo />
         <div className="leading-tight">
           <div className="text-sm font-semibold">DOM</div>
-          <div className="text-[11px] text-muted-foreground">Internship Manager</div>
+          <div className="text-[11px] text-muted-foreground">Daily Operations Manager</div>
         </div>
       </div>
       <div className="flex-1 space-y-0.5 px-2 py-2">
@@ -107,12 +110,12 @@ export function AppLayout() {
             to={to}
             end={end}
             className={({ isActive }) =>
-              cn("flex items-center gap-2.5 rounded-md px-3 py-2 text-[13px] font-medium transition-colors", isActive ? "bg-primary/10 text-primary" : "text-muted-foreground hover:bg-accent hover:text-foreground")
+              cn("relative flex items-center gap-2.5 rounded-md px-3 py-2 text-[13px] font-medium transition-colors", isActive ? "bg-primary/10 text-primary before:absolute before:bottom-1.5 before:left-0 before:top-1.5 before:w-0.5 before:rounded-full before:bg-brand" : "text-muted-foreground hover:bg-accent hover:text-foreground")
             }
           >
             <Icon className="h-4 w-4" />
             {label}
-            {to === "/attendance" && pending > 0 && <span className="ml-auto rounded-full bg-amber-500 px-1.5 text-[10px] font-semibold text-white">{pending}</span>}
+            {to === "/attendance" && pending > 0 && <span className="ml-auto rounded-full bg-brand px-1.5 text-[10px] font-semibold text-brand-foreground">{pending}</span>}
           </NavLink>
         ))}
       </div>

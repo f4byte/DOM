@@ -24,6 +24,8 @@
     --success-foreground: 0 0% 100%;
     --warning: 38 100% 42%;
     --warning-foreground: 0 0% 100%;
+    --brand: 38 100% 49%;
+    --brand-foreground: 207 60% 10%;
     --ring: 205 90% 38%;
     --sidebar: 210 28% 96%;
     color-scheme: light;
@@ -49,6 +51,8 @@
     --success-foreground: 207 60% 8%;
     --warning: 38 100% 52%;
     --warning-foreground: 207 60% 8%;
+    --brand: 38 100% 52%;
+    --brand-foreground: 207 60% 10%;
     --ring: 203 95% 58%;
     --sidebar: 207 55% 9%;
     color-scheme: dark;

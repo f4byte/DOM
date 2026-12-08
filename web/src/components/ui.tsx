@@ -213,7 +213,7 @@ export function Tabs<T extends string>({ value, onChange, tabs }: { value: T; on
           role="tab"
           aria-selected={value === t.value}
           onClick={() => onChange(t.value)}
-          className={cn("inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-[13px] font-medium transition-colors", value === t.value ? "bg-card shadow-card" : "text-muted-foreground hover:text-foreground")}
+          className={cn("relative inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-[13px] font-medium transition-colors", value === t.value ? "bg-card shadow-card after:absolute after:inset-x-3 after:bottom-0.5 after:h-0.5 after:rounded-full after:bg-brand" : "text-muted-foreground hover:text-foreground")}
         >
           {t.label}
           {t.count !== undefined && t.count > 0 && <span className="rounded-full bg-primary/15 px-1.5 text-[10px] text-primary">{t.count}</span>}
