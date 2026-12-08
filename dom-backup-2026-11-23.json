@@ -1,0 +1,108 @@
+{
+  "exportedAt": "2026-11-23T13:46:34.931Z",
+  "app": "DOM",
+  "timezone": "Asia/Dhaka",
+  "profile": {
+    "email": "hasibur.fahim42@gmail.com",
+    "full_name": "Hasibur Rahman",
+    "employment_type": "IT Intern",
+    "mentor_name": "xyz"
+  },
+  "settings": {
+    "officeStart": "10:00",
+    "officeEnd": "19:00",
+    "unpaidBreakMinutes": 0,
+    "graceMinutes": 0,
+    "countEarlyArrivalAsOvertime": false,
+    "workingDays": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "automationEnabled": true,
+    "autoConfirmDeviceEvents": false,
+    "loginWindowStart": "06:00",
+    "loginWindowEnd": "13:00",
+    "logoutSuggestAfter": "16:00"
+  },
+  "tasks": [
+    {
+      "id": 1,
+      "user_id": 1,
+      "seq": 1,
+      "task_code": "TSK-0001",
+      "title": "Task Management SaaS",
+      "description": "Develop a task management SaaS application with frontend, backend, and database integration.",
+      "category": "Full-stack Development",
+      "assigned_date": "2026-11-23",
+      "start_time": "2026-11-23T13:28:01.080Z",
+      "deadline": null,
+      "priority": "High",
+      "status": "In Progress",
+      "estimated_minutes": null,
+      "actual_minutes": null,
+      "progress_percent": 0,
+      "implementation_notes": "",
+      "blockers": "",
+      "completed_at": null,
+      "reference_url": null,
+      "created_at": "2026-11-23T13:28:01.080Z",
+      "updated_at": "2026-11-23T13:28:01.080Z",
+      "deleted_at": null
+    },
+    {
+      "id": 2,
+      "user_id": 1,
+      "seq": 2,
+      "task_code": "TSK-0002",
+      "title": "Cloudflare Deployment with D1",
+      "description": "Deploy the application to Cloudflare infrastructure and integrate Cloudflare D1 as the SQLite database.",
+      "category": "Deployment",
+      "assigned_date": "2026-11-23",
+      "start_time": null,
+      "deadline": null,
+      "priority": "High",
+      "status": "Not Started",
+      "estimated_minutes": null,
+      "actual_minutes": null,
+      "progress_percent": 0,
+      "implementation_notes": "",
+      "blockers": "",
+      "completed_at": null,
+      "reference_url": null,
+      "created_at": "2026-11-23T13:28:01.198Z",
+      "updated_at": "2026-11-23T13:28:01.198Z",
+      "deleted_at": null
+    }
+  ],
+  "taskActivity": [
+    {
+      "id": 1,
+      "task_id": 1,
+      "user_id": 1,
+      "action": "created",
+      "field": null,
+      "old_value": null,
+      "new_value": "Task Management SaaS",
+      "created_at": "2026-11-23T13:28:01.080Z"
+    },
+    {
+      "id": 2,
+      "task_id": 2,
+      "user_id": 1,
+      "action": "created",
+      "field": null,
+      "old_value": null,
+      "new_value": "Cloudflare Deployment with D1",
+      "created_at": "2026-11-23T13:28:01.198Z"
+    }
+  ],
+  "devLogs": [],
+  "attendance": [],
+  "attendanceEvents": [],
+  "attendanceAudit": [],
+  "reports": [],
+  "reportReviews": []
+}

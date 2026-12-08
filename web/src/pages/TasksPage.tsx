@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { ArrowDown, ArrowUp, ArrowUpDown, Copy, Download, ExternalLink, ListChecks, Plus, Search, Trash2 } from "lucide-react";
+import { ArrowDown, ArrowUp, ArrowUpDown, Copy, Download, ExternalLink, ListChecks, Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { TASK_CATEGORIES, TASK_PRIORITIES, TASK_STATUSES } from "@shared/constants";
 import { formatDuration, localDate, localDateTimeToUtcIso, utcIsoToLocalDateTime } from "@shared/time";
@@ -10,6 +10,7 @@ import { Button, Card, ConfirmDialog, EmptyState, ErrorState, Input, PageHeader,
 import { useTaskActions, useTasks, type TaskFilters, type TaskPatch } from "@/hooks/use-tasks";
 import { dateShort, timeOf } from "@/lib/format";
 import { cn, downloadBlob, parseDuration } from "@/lib/utils";
+import { SearchExpand } from "@/components/micro";
 
 /* ---------- inline editors (commit on blur / Enter / change; Esc reverts) ---------- */
 
@@ -156,10 +157,9 @@ export function TasksPage() {
 
       <Card className="mb-3 p-3">
         <div className="flex flex-wrap items-end gap-2">
-          <div className="relative min-w-[200px] flex-1">
-            <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
-            <Input className="pl-8" placeholder="Search title, notes, code…" value={search} onChange={(e) => setSearch(e.target.value)} aria-label="Search tasks" />
-          </div>
+
+          <SearchExpand value={search} onChange={setSearch} placeholder="Search title, notes, code…" label="Search tasks" expandedWidth="w-64" />
+
           <Select className="w-auto" value={filters.status ?? ""} onChange={(e) => setF("status", e.target.value)} aria-label="Filter by status">
             <option value="">All statuses</option>
             {TASK_STATUSES.map((s) => (

@@ -1,0 +1,22 @@
+/* Micro-interaction keyframes for the UI lab. Class names use the "mc-" prefix. */
+@keyframes mc-dot { 0%, 80%, 100% { transform: scale(0.55); opacity: 0.45; } 40% { transform: scale(1); opacity: 1; } }
+@keyframes mc-shimmer { from { background-position: -200% 0; } to { background-position: 200% 0; } }
+@keyframes mc-pop { 0% { transform: scale(0.85); opacity: 0; } 60% { transform: scale(1.05); opacity: 1; } 100% { transform: scale(1); } }
+@keyframes mc-ring { 0%, 100% { transform: rotate(0); } 15% { transform: rotate(16deg); } 30% { transform: rotate(-14deg); } 45% { transform: rotate(10deg); } 60% { transform: rotate(-8deg); } 75% { transform: rotate(4deg); } }
+@keyframes mc-ripple { from { transform: scale(0); opacity: 0.45; } to { transform: scale(1); opacity: 0; } }
+@keyframes mc-fade { from { opacity: 0; } to { opacity: 1; } }
+
+.mc-dot { animation: mc-dot 1.2s infinite ease-in-out; }
+.mc-shimmer {
+  background-image: linear-gradient(90deg, hsl(var(--muted)) 25%, hsl(var(--accent)) 50%, hsl(var(--muted)) 75%);
+  background-size: 200% 100%;
+  animation: mc-shimmer 1.6s infinite linear;
+}
+.mc-pop { animation: mc-pop 260ms cubic-bezier(0.2, 0.9, 0.3, 1.2); }
+.mc-ring { animation: mc-ring 700ms ease-in-out; transform-origin: 50% 0; }
+.mc-ripple { animation: mc-ripple 600ms ease-out forwards; }
+.mc-fade { animation: mc-fade 180ms ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  [class*="mc-"] { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

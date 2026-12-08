@@ -14,6 +14,7 @@ import { SettingsPage } from "@/pages/SettingsPage";
 import { NotFound } from "@/pages/NotFound";
 import { PublicReportPage } from "@/pages/PublicReportPage";
 import { TlLayout, TlReportPage, TlReportsPage } from "@/pages/TlPages";
+import { UiLabPage } from "@/pages/UiLabPage";
 
 // Charts are the heaviest dependency — load them only when needed.
 const AnalyticsPage = lazy(() => import("@/pages/AnalyticsPage").then((m) => ({ default: m.AnalyticsPage })));
@@ -51,6 +52,7 @@ function Gate() {
             </Suspense>
           }
         />
+        <Route path="ui-lab" element={<UiLabPage />} />
         <Route path="settings" element={<SettingsPage />} />
         <Route path="*" element={<NotFound />} />
       </Route>
